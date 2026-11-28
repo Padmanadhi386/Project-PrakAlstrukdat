@@ -1,5 +1,5 @@
 import streamlit as st
-from fungsi import (DAFTAR_BERITA, ambil_berita, berita_contoh, hitung_sumber, jadi_tabel, merge_sort, wajib_login)
+from fungsi import (DAFTAR_BERITA, ambil_berita, berita_contoh, hitung_sumber, jadi_tabel, merge_sort, wajib_login, linear_search, simpan_riwayat)
 
 wajib_login()
 
@@ -14,7 +14,7 @@ with kiri:
 with tengah:
     topik = st.text_input("Topik (boleh kosong)", placeholder="contoh: AI, apple, security")
 with kanan:
-    jumlah = st.slider("Jumlah berita", min_value=10, max_value=50, value=30, step=5)
+    jumlah = st.slider("Jumlah berita", min_value=10, max_value=100, value=30, step=5)
 
 b1, b2 = st.columns(2)
 with b1:
