@@ -88,8 +88,7 @@ def daftar_akun(username, nama, password):
     akun[username] = {"nama": nama.strip() or username, "password": acak_password(password)}
     simpan_akun(akun)
     return None
- 
- 
+  
 def baca_semua_riwayat():
     try:
         with open(FILE_RIWAYAT, "r") as datafile:
@@ -97,13 +96,11 @@ def baca_semua_riwayat():
     except FileNotFoundError:
         return {}
  
- 
 def simpan_riwayat(username, riwayat):
     semua = baca_semua_riwayat()
     semua[username] = riwayat[-20:]
     with open(FILE_RIWAYAT, "w") as datafile:
         json.dump(semua, datafile, indent=2)
- 
  
 def masuk(username):
     username = username.strip().lower()
@@ -112,12 +109,10 @@ def masuk(username):
     if "aktif" in st.session_state:
         del st.session_state["aktif"]
  
- 
 def keluar():
     for kunci in list(st.session_state.keys()):
         del st.session_state[kunci]
     siapkan_session()
- 
  
 def wajib_login():
     siapkan_session()
@@ -137,7 +132,6 @@ def ambil_api_key():
         return st.secrets["NEWSAPI_KEY"]
     except Exception:
         return None
- 
  
 def ambil_dari_newsapi(jenis, topik, jumlah):
     pengaturan = DAFTAR_BERITA[jenis]
@@ -167,14 +161,12 @@ def ambil_dari_newsapi(jenis, topik, jumlah):
     cache[kunci_cache] = data["articles"]
     return data["articles"]
  
- 
 def ubah_waktu(teks):
     try:
         teks = teks.replace("Z", "+00:00")
         return int(datetime.fromisoformat(teks).timestamp())
     except Exception:
         return 0
- 
  
 def rapikan_berita(data, nomor):
     if data is None or not data.get("title") or data["title"] == "[Removed]":
@@ -204,16 +196,13 @@ def olah_artikel(daftar_artikel):
             hasil.append(berita)
     return hasil
  
- 
 def ambil_berita(jenis, topik, jumlah):
     return olah_artikel(ambil_dari_newsapi(jenis, topik.strip(), jumlah))
- 
  
 def berita_contoh():
     with open("data/contoh_berita.json", "r") as datafile:
         data = json.load(datafile)
     return olah_artikel(data["articles"])
- 
  
 def jadi_tabel(daftar_berita):
     df = pd.DataFrame(daftar_berita)
@@ -232,12 +221,10 @@ def merge_sort(data, kunci, menurun=True):
     kanan = merge_sort(data[tengah:], kunci, menurun)
     return merge(kiri, kanan, kunci, menurun)
  
- 
 def nilai(item, kunci):
     if isinstance(item[kunci], str):
         return item[kunci].lower()
     return item[kunci]
- 
  
 def merge(kiri, kanan, kunci, menurun=True):
     hasil = []
