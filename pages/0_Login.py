@@ -1,5 +1,5 @@
 import streamlit as st
-from fungsi import baca_akun, cek_login, daftar_akun, siapkan_session
+from fungsi import baca_akun, cek_login, daftar_akun, keluar, masuk, siapkan_session
 
 siapkan_session()
 
@@ -18,7 +18,7 @@ if st.session_state["login"] is not None:
             st.switch_page("Beranda.py")
     with c2:
         if st.button("Logout"):
-            st.session_state["login"] = None
+            keluar()
             st.rerun()
 else:
     st.write("Silakan login dulu untuk memakai CETAR. Belum punya akun? Pilih **Daftar akun**.")
@@ -31,7 +31,7 @@ else:
             if username.strip() == "" or password == "":
                 st.warning("Username dan password harus diisi.")
             elif cek_login(username, password):
-                st.session_state["login"] = username.strip().lower()
+                masuk(username)
                 st.switch_page("Beranda.py")
             else:
                 st.error("Username atau password salah.")
