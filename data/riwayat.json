@@ -1,1 +1,16 @@
-{}
+{
+  "mikey": [
+    {
+      "kata": "",
+      "deskripsi": false,
+      "sumber": "Semua sumber",
+      "urut": "Paling baru"
+    },
+    {
+      "kata": "ai",
+      "deskripsi": false,
+      "sumber": "Semua sumber",
+      "urut": "Paling baru"
+    }
+  ]
+}
