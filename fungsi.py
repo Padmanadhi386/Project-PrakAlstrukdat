@@ -126,6 +126,37 @@ def wajib_login():
             keluar()
             st.switch_page("pages/0_Login.py")
 
+def pecah_kata(judul):
+    kata_bersih = []
+    for kata in bersihkan(judul).split():
+        kata = kata.strip("-")
+        if len(kata) > 1 and kata not in STOPWORDS and not kata.isdigit():
+            kata_bersih.append(kata)
+    return kata_bersih
+
+def hitung_kata(daftar_berita):
+    frekuensi = {}
+    for berita in daftar_berita:
+        for kata in pecah_kata(berita["judul"]):
+            if kata in frekuensi:
+                frekuensi[kata] = frekuensi[kata] + 1
+            else:
+                frekuensi[kata] = 1
+    return frekuensi
+
+def kata_teratas(frekuensi, n=10):
+    daftar = []
+    for kata in frekuensi:
+        daftar.append({"kata": kata, "jumlah": frekuensi[kata]})
+    return merge_sort(daftar, "jumlah")[:n]
+
+def hitung_pantauan(daftar_berita, daftar_kata):
+    hasil = {}
+    for kata in daftar_kata:
+        hasil[kata] = len(linear_search(daftar_berita, kata))
+    return hasil
+ 
+
 # === Bagian mikey ===
 def ambil_api_key():
     try:
