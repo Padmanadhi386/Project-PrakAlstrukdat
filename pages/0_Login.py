@@ -1,13 +1,12 @@
 import streamlit as st
-from fungsi import baca_akun, cek_login, daftar_akun, siapkan_session
+from fungsi import baca_akun, cek_login, daftar_akun, keluar, masuk, siapkan_session
 
 siapkan_session()
 
-st.title("CETAR")
-st.caption("Cek Tren Teknologi Terbaru")
+st.title("📰CETAR")
+st.caption("(Cek Tren Teknologi Terbaru)")
 
 if st.session_state["login"] is not None:
-    # sudah login, tidak perlu isi form lagi
     akun = baca_akun()
     nama = st.session_state["login"]
     if nama in akun:
@@ -19,7 +18,7 @@ if st.session_state["login"] is not None:
             st.switch_page("Beranda.py")
     with c2:
         if st.button("Logout"):
-            st.session_state["login"] = None
+            keluar()
             st.rerun()
 else:
     st.write("Silakan login dulu untuk memakai CETAR. Belum punya akun? Pilih **Daftar akun**.")
@@ -32,11 +31,10 @@ else:
             if username.strip() == "" or password == "":
                 st.warning("Username dan password harus diisi.")
             elif cek_login(username, password):
-                st.session_state["login"] = username.strip().lower()
+                masuk(username)
                 st.switch_page("Beranda.py")
             else:
                 st.error("Username atau password salah.")
-        st.caption("Akun demo: username **admin**, password **cetar123**")
     else:
         nama_baru = st.text_input("Nama lengkap")
         username_baru = st.text_input("Username (huruf dan angka, minimal 3)")

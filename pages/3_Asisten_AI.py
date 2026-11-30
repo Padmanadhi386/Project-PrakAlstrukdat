@@ -12,7 +12,7 @@ model = siapkan_gemini()
 if len(berita) == 0:
     st.warning("Belum ada berita nih. Ambil berita dulu di halaman Beranda yah.")
     if st.button("Ke Beranda"):
-        st.switch_page("beranda.py")
+        st.switch_page("Beranda.py")
 elif model is None:
     st.error(" WOEEE API key Gemini belum diisi. Bikin file .streamlit/secrets.toml dulu kocak "
              "GEMINI_API_KEY = \"...\" lalu jalankan ulang aplikasi.")
