@@ -1,5 +1,5 @@
 import streamlit as st
-from fungsi import (DAFTAR_BERITA, ambil_berita, berita_contoh, hitung_sumber, jadi_tabel, merge_sort, wajib_login, linear_search, simpan_riwayat)
+from fungsi import (DAFTAR_BERITA, ambil_berita, berita_contoh, hitung_sumber, jadi_tabel, merge_sort, wajib_login, linear_search, simpan_riwayat, hitung_kata, kata_teratas)
 
 wajib_login()
 
@@ -72,6 +72,12 @@ else:
     m3.metric("Jumlah penulis", len(semua_penulis))
     m4.metric("Sumber terbanyak", per_sumber[0]["sumber"], str(per_sumber[0]["jumlah"]) + " berita", delta_color="off")
 
+    populer = kata_teratas(hitung_kata(berita), 5)
+    topik_ramai = ""
+    for item in populer:
+        topik_ramai = topik_ramai + "`" + item["kata"] + "`  "
+    st.markdown("**Topik yang paling sering muncul:** " + topik_ramai)
+    
     st.write("**5 berita paling baru**")
     st.dataframe(jadi_tabel(urut_waktu[:5]),
                  column_config={"link": st.column_config.LinkColumn("link", display_text="buka")})
