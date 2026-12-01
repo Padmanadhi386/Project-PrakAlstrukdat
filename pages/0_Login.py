@@ -37,7 +37,7 @@ else:
                 st.error("Username atau password salah.")
     else:
         nama_baru = st.text_input("Nama lengkap")
-        username_baru = st.text_input("Username (huruf dan angka, minimal 3)")
+        username_baru = st.text_input("Username (minimal 3 karakter)")
         password_baru = st.text_input("Password (minimal 6 karakter)", type="password")
         ulangi = st.text_input("Ulangi password", type="password")
         if st.button("Daftar", type="primary"):
@@ -48,4 +48,4 @@ else:
                 if pesan is None:
                     st.success("Akun berhasil dibuat. Silakan pilih Login lalu masuk.")
                 else:
-                    st.error(pesan)
+                    st.error(pesan)       
