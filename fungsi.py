@@ -182,6 +182,32 @@ def daftar_judul_teks(daftar_berita, n=15):
         b = daftar_berita[i]
         teks = teks + str(i + 1) + ". " + b["judul"] + " (" + b["sumber"] + ")\n"
     return teks
+
+def ringkas_tren(model, daftar_berita, kata_populer):
+    kata = ""
+    for item in kata_populer:
+        kata = kata + item["kata"] + " (" + str(item["jumlah"]) + "x), "
+
+    prompt = f"""
+Berikut berita teknologi terbaru dari berbagai media (diambil lewat NewsAPI):
+{daftar_judul_teks(daftar_berita)}
+Kata yang paling sering muncul di judul: {kata}
+
+Buat ringkasan tren teknologi hari ini dalam Bahasa Indonesia yang santai dan mudah dipahami.
+Jawab dalam format JSON valid tanpa teks lain, dengan field:
+- ringkasan (2-3 kalimat)
+- tren (list berisi 3 tren utama, tiap tren berupa kalimat pendek)
+- rekomendasi (judul 1 berita yang paling layak dibaca beserta alasannya)
+"""
+    teks = tanya_gemini(model, prompt, format_json=True)
+    if teks is None:
+        return None
+    try:
+        return json.loads(teks)
+    except json.JSONDecodeError:
+        return {"ringkasan": teks, "tren": [], "rekomendasi": "-"}
+
+
 def pecah_kata(judul):
     kata_bersih = []
     for kata in bersihkan(judul).split():
