@@ -1,5 +1,5 @@
 import streamlit as st
-from fungsi import (DAFTAR_BERITA, ambil_berita, berita_contoh, hitung_sumber, jadi_tabel, merge_sort, wajib_login, linear_search, simpan_riwayat, hitung_kata, kata_teratas)
+from fungsi import (DAFTAR_BERITA, ambil_berita, hitung_sumber, jadi_tabel, merge_sort, wajib_login, linear_search, simpan_riwayat, hitung_kata, kata_teratas)
 
 wajib_login()
 
@@ -16,11 +16,7 @@ with tengah:
 with kanan:
     jumlah = st.slider("Jumlah berita", min_value=10, max_value=100, value=30, step=5)
 
-b1, b2 = st.columns(2)
-with b1:
-    tombol_ambil = st.button("Ambil Berita", type="primary")
-with b2:
-    tombol_contoh = st.button("Pakai data contoh (offline)")
+tombol_ambil = st.button("Ambil Berita", type="primary")
 
 if tombol_ambil:
     with st.spinner("Mengambil berita dari NewsAPI..."):
@@ -38,13 +34,6 @@ if tombol_ambil:
         except Exception as e:
             st.error("Gagal mengambil data dari NewsAPI. Cek koneksi internet dan API key di secrets.toml.")
             st.caption("Detail error: " + str(e)[:200])
-            st.info("Coba lagi sebentar, atau klik 'Pakai data contoh' supaya tetap bisa dicoba.")
-
-if tombol_contoh:
-    st.session_state["berita"] = berita_contoh()
-    st.session_state["sumber"] = "Data contoh"
-    st.session_state["hasil_ai"]["tren"] = None
-    st.toast("Data contoh dipakai")
 
 berita = st.session_state["berita"]
 
@@ -53,8 +42,6 @@ if len(berita) == 0:
 else:
     st.markdown("---")
     st.subheader("Sekilas hari ini")
-    if st.session_state["sumber"] == "Data contoh":
-        st.caption("Sedang memakai data contoh (bukan berita asli hari ini).")
 
     urut_waktu = merge_sort(berita, "waktu")       
     per_sumber = hitung_sumber(berita)
@@ -84,3 +71,13 @@ else:
 
     if st.button("Lanjut: Cari Berita"):
         st.switch_page("pages/1_Cari_Berita.py")
+
+with st.expander("Lihat isi cache (debug)"):
+    cache = st.session_state["cache"]
+    st.write("Jumlah permintaan tersimpan:", len(cache))
+    st.write("Kunci cache:", list(cache.keys()))
+    for kunci in cache:
+        st.write(kunci, "→", len(cache[kunci]), "artikel mentah")
+        st.json(cache[kunci][:2])  
+
+        
