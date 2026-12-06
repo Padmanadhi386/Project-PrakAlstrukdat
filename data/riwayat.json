@@ -1,1 +1,16 @@
-{}
+{
+  "kocak": [
+    {
+      "kata": "",
+      "deskripsi": false,
+      "sumber": "Semua sumber",
+      "urut": "Paling baru"
+    },
+    {
+      "kata": "game",
+      "deskripsi": true,
+      "sumber": "Semua sumber",
+      "urut": "Paling baru"
+    }
+  ]
+}
