@@ -206,8 +206,47 @@ Jawab dalam format JSON valid tanpa teks lain, dengan field:
         return json.loads(teks)
     except json.JSONDecodeError:
         return {"ringkasan": teks, "tren": [], "rekomendasi": "-"}
+    
+def ringkas_berita(model, berita):
+    if "cache_ai" not in st.session_state:
+        st.session_state["cache_ai"] = {}
+    cache_ai = st.session_state["cache_ai"]
+    kunci = berita["judul"] + "|" + berita["sumber"]
+    if kunci in cache_ai:
+        return cache_ai[kunci]
+
+    deskripsi = berita["deskripsi"] or "(tidak ada deskripsi)"
+    # isi dari NewsAPI gratisan cuma potongan, ditambah tanda [+1234 chars] jadi perlu dihapus
+    isi = berita["isi"]
+    posisi = isi.find("[+")
+    if posisi != -1:
+        isi = isi[:posisi]
+    isi = isi.strip() or "(tidak ada potongan isi)"
+
+    prompt = f"""
+Ringkas berita teknologi berikut dalam Bahasa Indonesia, maksimal 60 kata.
+Judul: {berita['judul']}
+Sumber: {berita['sumber']}, penulis: {berita['penulis']}
+Deskripsi: {deskripsi}
+Potongan isi: {isi}
+Jelaskan isi beritanya dan kenapa berita ini penting. Jangan mengarang detail yang tidak ada di data.
+"""
+    hasil = tanya_gemini(model, prompt)
+    if hasil is not None:
+        cache_ai[kunci] = hasil
+    return hasil
 
 
+def jelaskan_istilah(model, istilah, berita_terkait):
+    prompt = f"""
+Jelaskan istilah teknologi "{istilah}" untuk mahasiswa dengan bahasa yang sederhana (maksimal 100 kata).
+Beri satu contoh penggunaannya di dunia nyata.
+Kalau relevan, kaitkan dengan berita berikut:
+{daftar_judul_teks(berita_terkait, 5)}
+"""
+    return tanya_gemini(model, prompt)
+
+# == livirr ==
 def pecah_kata(judul):
     kata_bersih = []
     for kata in bersihkan(judul).split():
