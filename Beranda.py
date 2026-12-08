@@ -78,6 +78,4 @@ with st.expander("Lihat isi cache (debug)"):
     st.write("Kunci cache:", list(cache.keys()))
     for kunci in cache:
         st.write(kunci, "→", len(cache[kunci]), "artikel mentah")
-        st.json(cache[kunci][:2])  
-
-        
+        st.json(cache[kunci][:2])   

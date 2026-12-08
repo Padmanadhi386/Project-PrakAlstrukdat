@@ -386,3 +386,5 @@ def hitung_sumber(daftar_berita):
     for sumber in jumlah:
         daftar.append({"sumber": sumber, "jumlah": jumlah[sumber]})
     return merge_sort(daftar, "jumlah")
+
+    
