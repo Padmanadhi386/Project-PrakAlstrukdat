@@ -84,3 +84,11 @@ else:
 
     if st.button("Lanjut: Cari Berita"):
         st.switch_page("pages/1_Cari_Berita.py")
+
+with st.expander("Lihat isi cache"):
+    cache = st.session_state["cache"]
+    st.write("Jumlah permintaan tersimpan:", len(cache))
+    st.write("Kunci cache:", list(cache.keys()))
+    for kunci in cache:
+        st.write(kunci, "→", len(cache[kunci]), "artikel mentah")
+        st.json(cache[kunci][:2])   
