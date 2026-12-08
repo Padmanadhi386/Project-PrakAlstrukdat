@@ -33,6 +33,7 @@ else:
             st.write("**Tren utama:**")
             for t in tren["tren"]:
                 st.write("- " + str(t))
+        st.info("**Rekomendasi bacaan:** " + str(tren.get("rekomendasi", "-")))
 
     st.markdown("---")
     st.caption("Next fitur -- Coming Soon")
