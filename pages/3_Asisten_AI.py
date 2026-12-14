@@ -7,6 +7,7 @@ st.title("Asisten AI")
 st.write("Gemini membaca data berita yang sudah diolah, lalu menjelaskannya dalam Bahasa Indonesia.")
 
 berita = st.session_state["berita"]
+st.write("isi berita:", berita)
 model = siapkan_gemini()
 hasil_ai = st.session_state["hasil_ai"]
 
@@ -101,3 +102,6 @@ else:
     for item in hasil_ai["istilah"]:
         with st.expander("Apa itu " + item["istilah"] + "?"):
             st.write(item["penjelasan"])
+
+    if st.button("Lanjut: Unduh Laporan"):
+        st.switch_page("pages/4_Unduh_Laporan.py")
