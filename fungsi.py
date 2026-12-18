@@ -274,7 +274,7 @@ def kata_teratas(frekuensi, n=10):
 def hitung_pantauan(daftar_berita, daftar_kata):
     hasil = {}
     for kata in daftar_kata:
-        hasil[kata] = len(linear_search(daftar_berita, kata))
+        hasil[kata] = len(linear_search(daftar_berita, kata, cek_deskripsi=True))
     return hasil
  
 
@@ -426,4 +426,3 @@ def hitung_sumber(daftar_berita):
         daftar.append({"sumber": sumber, "jumlah": jumlah[sumber]})
     return merge_sort(daftar, "jumlah")
 
-    

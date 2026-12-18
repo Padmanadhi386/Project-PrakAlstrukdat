@@ -7,7 +7,7 @@ wajib_login()
 
 WARNA_1 = "#3D5A80"
 WARNA_2 = "#E07A5F"
-LATAR = "#FFFDF8" 
+LATAR = "#F9F1E3" 
 
 def potong(teks, n=40):
     if len(teks) > n:
